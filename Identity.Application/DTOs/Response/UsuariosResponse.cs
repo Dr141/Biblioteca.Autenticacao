@@ -1,14 +1,28 @@
 ﻿namespace Identity.Application.DTOs.Response;
 
+/// <summary>
+/// Resposta contendo a listagem de usuários cadastrados.
+/// </summary>
 public class UsuariosResponse
 {
+    /// <summary>
+    /// Indica se a consulta foi realizada com sucesso.
+    /// </summary>
     public bool Sucesso => Erros.Count == 0;
 
+    /// <summary>
+    /// Lista de mensagens de erro ocorridas durante a consulta.
+    /// </summary>
     public List<string> Erros { get; private set; }
 
+    /// <summary>
+    /// Dicionário de usuários indexado por e-mail, indicando se o e-mail foi confirmado.
+    /// </summary>
     public Dictionary<string, bool> Usuarios { get; private set; }
 
-
+    /// <summary>
+    /// Inicializa uma nova instância de <see cref="UsuariosResponse"/> com coleções vazias.
+    /// </summary>
     public UsuariosResponse()
     {
         Erros = new List<string>();
