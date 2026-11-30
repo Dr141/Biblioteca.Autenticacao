@@ -7,9 +7,9 @@ public class UsuarioLoginResponse
     public bool Sucesso => Erros.Count == 0;
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string AccessToken { get; private set; }
+    public string? AccessToken { get; private set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string RefreshToken { get; private set; }
+    public string? RefreshToken { get; private set; }
 
     public List<string> Erros { get; private set; }
 
@@ -18,6 +18,11 @@ public class UsuarioLoginResponse
 
     public UsuarioLoginResponse(bool sucesso, string accessToken, string refreshToken) : this()
     {
+        if (!sucesso)
+        {
+            throw new ArgumentException("Para respostas de falha, utilize o construtor padrão e AdicionarErro.", nameof(sucesso));
+        }
+
         AccessToken = accessToken;
         RefreshToken = refreshToken;
     }
